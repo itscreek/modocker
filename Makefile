@@ -1,3 +1,4 @@
+PROJECT := modocker
 SRCDIR := src
 INCDIR := include
 BUILDDIR := build
@@ -7,7 +8,7 @@ CFLAGS := -Wall -Wextra -O2 -std=c11 -pedantic -g
 
 SOURCES = $(wildcard $(SRCDIR)/*.c)
 OBJECTS = $(SOURCES:$(SRCDIR)/%.c=$(BUILDDIR)/%.o)
-TARGET := modocker
+TARGET := $(BUILDDIR)/$(PROJECT)
 
 .PHONY: all clean debug 
 
