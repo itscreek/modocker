@@ -1,0 +1,51 @@
+# Compiled object files
+*.o
+*.obj
+
+# Executables
+modocker
+*.exe
+*.out
+*.app
+
+# Build directory
+build/
+bin/
+
+# Debug files
+*.dSYM/
+*.su
+*.idb
+*.pdb
+
+# Static libraries
+*.a
+*.lib
+
+# Shared libraries
+*.so
+*.dylib
+*.dll
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Core dumps
+core
+*.core
+
+# Logs
+*.log
