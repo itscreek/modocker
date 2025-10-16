@@ -3,16 +3,17 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "runc_start.h"
+
 typedef struct {
-    const char* subcmd;
-    const char* rootfs;
-    const char* cmd;
-    const char* ctrname;
-    int         cmd_argc;
+    const char *subcmd;
+    const char *rootfs;
+    const char *cmd;
+    const char *container_name;
+    int cmd_argc;
 } config_t;
 
-static void print_usage(FILE* out, const char* prog)
-{
+static void print_usage(FILE *out, const char *prog) {
     fprintf(out,
             "Usage: \n"
             "   %s run --rootfs PATH --cmd /bin/sh [--name demo]\n"
@@ -22,13 +23,11 @@ static void print_usage(FILE* out, const char* prog)
             "   --rootfs PATH    Root filesystem directory (required)\n"
             "   --cmd PATH       Absoluete path in new root (e.g. /bin/sh) (required)\n"
             "   --name NAME      Container name (default: modest-container)\n",
-            prog,
-            prog);
+            prog, prog);
 }
 
-int main(int argc, char* argv[])
-{
-    const char* prog = argv[0];
+int main(int argc, char *argv[]) {
+    const char *prog = argv[0];
 
     if (argc < 2) {
         print_usage(stderr, prog);
@@ -41,7 +40,7 @@ int main(int argc, char* argv[])
     }
 
     config_t cfg = {0};
-    cfg.ctrname  = "modest-container";
+    cfg.container_name = "modest-container";
 
     // Subcommand handling
     if (strcmp(argv[1], "run") != 0) {
@@ -51,13 +50,11 @@ int main(int argc, char* argv[])
     }
     cfg.subcmd = argv[1];
 
-    static struct option long_opts[] = {
-        {"rootfs", required_argument, 0, 'r'},
-        {"cmd",    required_argument, 0, 'c'},
-        {"name",   required_argument, 0, 'n'},
-        {"help",   no_argument,       0, 'h'},
-        {0, 0, 0, 0}
-    };
+    static struct option long_opts[] = {{"rootfs", required_argument, 0, 'r'},
+                                        {"cmd", required_argument, 0, 'c'},
+                                        {"name", required_argument, 0, 'n'},
+                                        {"help", no_argument, 0, 'h'},
+                                        {0, 0, 0, 0}};
 
     int opt;
     int long_index = 0;
@@ -75,7 +72,7 @@ int main(int argc, char* argv[])
             cfg.cmd = optarg;
             break;
         case 'n':
-            cfg.ctrname = optarg;
+            cfg.container_name = optarg;
             break;
         case '?': // getopt_long already printed an error message
         default:
@@ -98,10 +95,15 @@ int main(int argc, char* argv[])
     fprintf(stderr, "[DEBUG] subcmd=%s\n", cfg.subcmd ? cfg.subcmd : "(null)");
     fprintf(stderr, "[DEBUG] rootfs=%s\n", cfg.rootfs ? cfg.rootfs : "(null)");
     fprintf(stderr, "[DEBUG] cmd=%s\n", cfg.cmd ? cfg.cmd : "(null)");
-    fprintf(stderr, "[DEBUG] name=%s\n", cfg.ctrname ? cfg.ctrname : "(null)");
+    fprintf(stderr, "[DEBUG] name=%s\n", cfg.container_name ? cfg.container_name : "(null)");
     fprintf(stderr, "[DEBUG] cmd_argc=%d\n", cfg.cmd_argc);
 #endif
 
-    // CLI parsed successfully; follow-up execution is out of scope here.
-    return EXIT_SUCCESS;
+    container_config_t container_cfg = {
+        .rootfs = cfg.rootfs,
+        .cmd = cfg.cmd,
+        .name = cfg.container_name,
+    };
+
+    return run_container(&container_cfg);
 }

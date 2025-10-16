@@ -3,13 +3,3 @@ IndentWidth: 4
 TabWidth: 4
 UseTab: Never
 ColumnLimit: 100
-BreakBeforeBraces: Linux
-AllowShortIfStatementsOnASingleLine: false
-AllowShortLoopsOnASingleLine: false
-AllowShortFunctionsOnASingleLine: None
-AlignConsecutiveAssignments: true
-AlignConsecutiveDeclarations: true
-SpaceAfterCStyleCast: true
-PointerAlignment: Left
-BinPackArguments: false
-BinPackParameters: false
