@@ -49,3 +49,6 @@ core
 
 # Logs
 *.log
+
+# Containers rootfs
+containers/
